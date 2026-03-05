@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapCut Training Plan — Week 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d14;
+    --surface: #13131f;
+    --card: #1a1a2e;
+    --border: #252540;
+    --accent: #ff6b35;
+    --accent2: #ffd60a;
+    --accent3: #06ffa5;
+    --accent4: #818cf8;
+    --text: #f0f0ff;
+    --muted: #6b6b9a;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* noise overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 100px; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 64px 48px;
+    border-radius: 28px;
+    margin-bottom: 56px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a0a00 0%, #0d0d14 60%);
+    border: 1px solid #3a2010;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,107,53,0.18) 0%, transparent 65%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,214,10,0.08) 0%, transparent 65%);
+    bottom: -80px; left: 100px;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,53,0.12);
+    border: 1px solid rgba(255,107,53,0.35);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { color: var(--muted); font-size: 16px; max-width: 480px; position: relative; }
+  .hero-stats {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-top: 36px; position: relative;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 22px;
+  }
+  .hero-stat-num { font-family: 'Clash Display', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent2); }
+  .hero-stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PHASE HEADERS ── */
+  .phase {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; margin-top: 56px;
+  }
+  .phase-pill {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 7px 18px; border-radius: 30px; font-weight: 600;
+  }
+  .phase-line { flex: 1; height: 1px; background: var(--border); }
+  .phase-title { font-family: 'Clash Display', sans-serif; font-size: 22px; font-weight: 600; }
+
+  /* ── DAY CARDS ── */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .day-card:hover { border-color: rgba(255,107,53,0.4); box-shadow: 0 8px 40px rgba(255,107,53,0.08); }
+
+  .day-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 22px 28px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .day-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Clash Display', sans-serif;
+    font-size: 20px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .day-info { flex: 1; }
+  .day-title { font-family: 'Clash Display', sans-serif; font-size: 18px; font-weight: 600; color: var(--white); }
+  .day-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .day-chevron {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 0.3s, background 0.3s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-chevron { transform: rotate(180deg); background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.4); color: var(--accent); }
+
+  .day-body { display: none; padding: 0 28px 28px; }
+  .day-card.open .day-body { display: block; }
+
+  /* ── TASK ITEMS ── */
+  .tasks { display: flex; flex-direction: column; gap: 0; }
+
+  .task-group-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+    padding: 16px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .task {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background 0.2s;
+    font-size: 14px;
+  }
+  .task:hover { background: rgba(255,255,255,0.03); }
+  .task-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .task-text { flex: 1; color: #c8c8e8; line-height: 1.5; }
+  .task-text strong { color: var(--white); }
+
+  /* ── LINK BUTTONS ── */
+  .links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .link-btn:hover { transform: translateY(-1px); filter: brightness(1.15); }
+  .link-btn.watch { background: rgba(6,255,165,0.08); border-color: rgba(6,255,165,0.3); color: var(--accent3); }
+  .link-btn.watch:hover { background: rgba(6,255,165,0.16); }
+  .link-btn.asset { background: rgba(129,140,248,0.08); border-color: rgba(129,140,248,0.3); color: var(--accent4); }
+  .link-btn.asset:hover { background: rgba(129,140,248,0.16); }
+  .link-btn.resource { background: rgba(255,214,10,0.08); border-color: rgba(255,214,10,0.3); color: var(--accent2); }
+  .link-btn.resource:hover { background: rgba(255,214,10,0.16); }
+  .link-btn.submit { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.4); color: var(--accent); }
+  .link-btn.submit:hover { background: rgba(255,107,53,0.2); }
+
+  /* ── VIDEO RANGE BADGE ── */
+  .vid-range {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(6,255,165,0.1); border: 1px solid rgba(6,255,165,0.25);
+    color: var(--accent3);
+    border-radius: 8px; padding: 4px 12px;
+    font-size: 12px; font-weight: 700;
+    font-family: 'Clash Display', monospace;
+    margin-right: 8px;
+  }
+
+  /* ── ASSESSMENT BLOCK ── */
+  .assessment {
+    background: linear-gradient(135deg, rgba(255,107,53,0.07), rgba(255,214,10,0.04));
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .assessment-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .assessment-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .assessment-title { font-family: 'Clash Display', sans-serif; font-size: 17px; font-weight: 600; color: var(--white); }
+  .checklist { display: flex; flex-direction: column; gap: 7px; }
+  .checklist-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #b0b0d0; }
+  .check-icon { color: var(--accent3); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    background: rgba(255,214,10,0.06);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #c8c020;
+    display: flex; gap: 10px;
+  }
+  .note-box .ni { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  /* ── REVIEW STANDARD ── */
+  .review-box {
+    background: rgba(129,140,248,0.07);
+    border: 1px dashed rgba(129,140,248,0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #9fa8e8;
+    display: flex; gap: 10px;
+  }
+
+  /* ── PROGRESS BAR (decorative) ── */
+  .progress-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; font-size: 12px; color: var(--muted);
+  }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* ── SEPARATOR LINE ── */
+  .sep { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+  /* ANIMATE IN */
+  @keyframes fadeUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
+  .day-card { animation: fadeUp 0.5s ease both; }
+  .day-card:nth-child(1) { animation-delay: 0.05s; }
+  .day-card:nth-child(2) { animation-delay: 0.1s; }
+  .day-card:nth-child(3) { animation-delay: 0.15s; }
+  .day-card:nth-child(4) { animation-delay: 0.2s; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 24px; }
+    .hero-stats { gap: 14px; }
+    .day-header { padding: 18px 20px; }
+    .day-body { padding: 0 20px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-tag">🎬 Video Editing Training</div>
+    <h1>Week 1 —<br><span>CapCut</span> Foundations</h1>
+    <p class="hero-sub">Everything you need, day by day. Every link is right here — no more missing resources.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Training Days</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">Levels</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">60+</div>
+        <div class="hero-stat-label">Tutorial Videos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Assessments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ LEVEL 1 ══════════ -->
+  <div class="phase">
+    <div class="phase-pill" style="background:rgba(255,107,53,0.12); border:1px solid rgba(255,107,53,0.3); color:var(--accent);">Level 1</div>
+    <div class="phase-line"></div>
+    <div class="phase-title" style="color:var(--accent);">Basics & Technicality</div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-card open" id="d1">
+    <div class="day-header" onclick="toggle('d1')">
+      <div class="day-num" style="background:rgba(255,107,53,0.12); color:var(--accent); border:1px solid rgba(255,107,53,0.3);">D1</div>
+      <div class="day-info">
+        <div class="day-title">Interface, Trimming & Effects Basics</div>
+        <div class="day-meta">CapCut interface · Trimming · Splitting · Adjustments panel</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch First</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Tutorial Videos 1–15</strong> — CapCut full basics series
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLFwlslCFx_cMy6WXX_A1poEHEkwkc-5Ma" target="_blank">▶ Watch Playlist (1–15)</a>
+            </div>
+          </div>
+        </div>
+        <div class="task">
+          <div class="task-icon">🤖</div>
+          <div class="task-text">
+            <strong>How to use ChatGPT for training</strong> — Watch this before anything else. Use GPT to take notes and break down every CapCut term you learn.
+            <div class="links-row">
+              <a class="link-btn resource" href="https://drive.google.com/file/d/1AF5-72eX5t5fW3k5x8Q5oPSLvuKK6aQV/view?usp=drive_link" target="_blank">📄 ChatGPT Training Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">🛠 Practice</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🖥</div><div class="task-text">CapCut interface walkthrough (timeline, media library, export settings)</div></div>
+        <div class="task"><div class="task-icon">✂️</div><div class="task-text">Trimming, splitting, and rearranging clips</div></div>
+        <div class="task"><div class="task-icon">🎨</div><div class="task-text">Adjustments panel & effects panel — basics overview</div></div>
+        <div class="task"><div class="task-icon">✅</div><div class="task-text"><strong>Practice all effects from Class 1–15</strong></div></div>
+      </div>
+
+      <div class="task-group-label">🎞 Stock Footage</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">📷</div>
+          <div class="task-text">
+            Get free stock footage and images here:
+            <div class="links-row">
+              <a class="link-btn asset" href="https://www.pexels.com/" target="_blank">🌐 Pexels.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box"><div class="ni">⚠️</div><div>Each tutorial will be marked on set standards. <strong>You must understand the role of ChatGPT in training.</strong> Use GPT to take notes and break down each term and feature in CapCut for better comprehension.</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card" id="d2">
+    <div class="day-header" onclick="toggle('d2')">
+      <div class="day-num" style="background:rgba(255,214,10,0.1); color:var(--accent2); border:1px solid rgba(255,214,10,0.25);">D2</div>
+      <div class="day-info">
+        <div class="day-title">Transitions, Audio & Your First Video</div>
+        <div class="day-meta">Fade · Slide · Zoom · Volume · Background Music · 30-sec Activity</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch First</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Tutorial Videos 16–30</strong> <span style="color:var(--muted);">~40 minutes</span>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLFwlslCFx_cMy6WXX_A1poEHEkwkc-5Ma" target="_blank">▶ Watch Playlist (16–30)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">🛠 Practice</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🔀</div><div class="task-text">Adding transitions: <strong>Fade, Slide, Zoom</strong></div></div>
+        <div class="task"><div class="task-icon">🔊</div><div class="task-text">Audio basics: volume adjustments & adding background music</div></div>
+        <div class="task"><div class="task-icon">✅</div><div class="task-text"><strong>Practice all effects from Class 16–30</strong></div></div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🎯 Activity</div>
+          <div class="assessment-title">Create a 30-Second Short Video</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span>Include a voiceover</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Include B-roll footage</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Apply at least one transition</div>
+        </div>
+      </div>
+
+      <div class="note-box"><div class="ni">⚠️</div><div>Each tutorial will be marked on set standards.</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card" id="d3">
+    <div class="day-header" onclick="toggle('d3')">
+      <div class="day-num" style="background:rgba(6,255,165,0.08); color:var(--accent3); border:1px solid rgba(6,255,165,0.25);">D3</div>
+      <div class="day-info">
+        <div class="day-title">Text, Masks, Split Screens & Compound Clips</div>
+        <div class="day-meta">Text overlays · Mask effects · Crop · Split screen</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch First</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Tutorial Videos 31–50</strong>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLFwlslCFx_cMy6WXX_A1poEHEkwkc-5Ma" target="_blank">▶ Watch Playlist (31–50)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">🛠 Practice</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">📝</div><div class="task-text">Text overlays and title cards</div></div>
+        <div class="task"><div class="task-icon">🎭</div><div class="task-text">Mask effects</div></div>
+        <div class="task"><div class="task-icon">📐</div><div class="task-text">Split screens</div></div>
+        <div class="task"><div class="task-icon">🔗</div><div class="task-text">Compound clips</div></div>
+        <div class="task"><div class="task-icon">✂️</div><div class="task-text">Crop effects</div></div>
+        <div class="task"><div class="task-icon">✅</div><div class="task-text"><strong>Practice all effects from Class 31–50</strong></div></div>
+      </div>
+
+      <div class="note-box"><div class="ni">⚠️</div><div>Each tutorial will be marked on set standards.</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card" id="d4">
+    <div class="day-header" onclick="toggle('d4')">
+      <div class="day-num" style="background:rgba(129,140,248,0.1); color:var(--accent4); border:1px solid rgba(129,140,248,0.3);">D4</div>
+      <div class="day-info">
+        <div class="day-title">Shortcuts + Final Assessment</div>
+        <div class="day-meta">Videos 50–60 · Keyboard shortcuts · 1-min B-roll submission</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch First</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Tutorial Videos 50–60</strong>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLFwlslCFx_cMy6WXX_A1poEHEkwkc-5Ma" target="_blank">▶ Watch Playlist (50–60)</a>
+            </div>
+          </div>
+        </div>
+        <div class="task">
+          <div class="task-icon">⌨️</div>
+          <div class="task-text">
+            <strong>Keyboard Shortcuts Reference</strong> — Study these!
+            <div class="links-row">
+              <a class="link-btn resource" href="https://drive.google.com/file/d/1SVXTpFzTz7euhCrOQ9Vmyr95X7UA-of-/view?usp=sharing" target="_blank">📄 Shortcuts Sheet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">✅ Practice</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">✅</div><div class="task-text"><strong>Practice all effects from Class 50–60</strong></div></div>
+        <div class="task"><div class="task-icon">⌨️</div><div class="task-text">Use shortcuts while editing every clip going forward</div></div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🏆 Level 1 Assessment</div>
+          <div class="assessment-title">1-Minute B-Roll Video — Topic: Facts About Penguins 🐧</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span>Edit in <strong>9:16 aspect ratio</strong></div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Use keyboard shortcuts while editing</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Import & organise clips</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Keep each clip <strong>3 seconds only</strong>, relevant to the script</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Arrange in a visually appealing sequence</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Apply at least one <strong>slow-motion or speed ramp</strong> effect</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Use simple, clean transitions</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Add an <strong>intro title</strong> with theme name</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Add captions</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Apply a <strong>colour filter or LUT</strong></div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Add mood-matching music</div>
+          <div class="checklist-item"><span class="check-icon">✅</span>Export: <strong>1080p · 30fps · MP4</strong></div>
+        </div>
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="link-btn resource" href="https://drive.google.com/file/d/1FtMSAFdS5myrAjUZjxcjczuJ5j7GEakJ/view?usp=drive_link" target="_blank">📋 Assessment Brief</a>
+          <a class="link-btn submit" href="https://drive.google.com/file/d/1F6ma_2IKAJ_UrF3ubANPdD6K0MfeJT9r/view?usp=drive_link" target="_blank">📤 Submit via Frame Link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ LEVEL 2 ══════════ -->
+  <div class="phase" style="margin-top:64px;">
+    <div class="phase-pill" style="background:rgba(129,140,248,0.12); border:1px solid rgba(129,140,248,0.3); color:var(--accent4);">Level 2</div>
+    <div class="phase-line"></div>
+    <div class="phase-title" style="color:var(--accent4);">Advanced Editing & Talking Head Style</div>
+  </div>
+
+  <div class="review-box">
+    <div style="font-size:18px; flex-shrink:0;">🔎</div>
+    <div><strong style="color:#818cf8;">Review Standard (applies to all Level 2 work):</strong> Every 5 seconds produced will be reviewed before moving forward. This will be tested with a low-opacity overlay of the original.</div>
+  </div>
+
+  <!-- DAY 5 (LEVEL 2 intro) -->
+  <div class="day-card" id="d5" style="margin-top:18px;">
+    <div class="day-header" onclick="toggle('d5')">
+      <div class="day-num" style="background:rgba(129,140,248,0.1); color:var(--accent4); border:1px solid rgba(129,140,248,0.3);">D5</div>
+      <div class="day-info">
+        <div class="day-title">Keyframes, Animations & Talking Head Edits</div>
+        <div class="day-meta">Level 2 · Video 1 · Trending talking-head style</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch & Practice</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Level 2 — Video 1</strong>: Learn the trending talking-head editing style. Practice with the provided assets.
+            <div class="links-row">
+              <a class="link-btn watch" href="https://docs.google.com/document/d/1L5MsYt_gUgBN-rMEboPoUDdeQdf31PjzjGomCfPEHBg/edit?tab=t.0" target="_blank">▶ Video 1 Guide</a>
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLD37IbP1Gl1P8fRow4538DBeCRTnmoJBt" target="_blank">▶ Level 2 Playlist</a>
+              <a class="link-btn asset" href="https://drive.google.com/drive/folders/1VFX1J-5RPsRjyDcadqm5lHXTE616kXdD" target="_blank">📁 Assets Folder</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">🛠 Focus Areas</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🔑</div><div class="task-text">Keyframes — understanding and applying them in CapCut</div></div>
+        <div class="task"><div class="task-icon">✨</div><div class="task-text">Animations in detail</div></div>
+        <div class="task"><div class="task-icon">🗣</div><div class="task-text">Replicate the talking-head edit style exactly as shown in the tutorial</div></div>
+      </div>
+
+      <div class="review-box"><div style="font-size:16px; flex-shrink:0;">🔎</div><div>Every 5 seconds you produce will be reviewed. Low-opacity overlay test applied.</div></div>
+
+      <div class="assessment" style="border-color:rgba(129,140,248,0.35); background:rgba(129,140,248,0.06);">
+        <div class="assessment-header">
+          <div class="assessment-badge" style="background:var(--accent4);">📤 Level 2 Assessments</div>
+          <div class="assessment-title">Edit with your own creativity, aesthetic colour palettes</div>
+        </div>
+        <div style="font-size:13px; color:#9fa8e8; margin-bottom:14px;">Edit these videos using the learned editing style. Ensure visuals and graphics are aesthetic. Create colour palettes that complement background colours.</div>
+        <div class="links-row">
+          <a class="link-btn submit" href="https://drive.google.com/file/d/17oDxqw4WURysp3g7xcLkJNNz1Hqr7SjV/view?usp=drive_link" target="_blank">🎬 Assessment 1</a>
+          <a class="link-btn submit" href="https://drive.google.com/file/d/1yF16LZgoNtn9wdXNKo2qEL3OB8K4jkKm/view?usp=drive_link" target="_blank">🎬 Assessment 2</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card" id="d6">
+    <div class="day-header" onclick="toggle('d6')">
+      <div class="day-num" style="background:rgba(6,255,165,0.08); color:var(--accent3); border:1px solid rgba(6,255,165,0.25);">D6</div>
+      <div class="day-info">
+        <div class="day-title">Advanced Animations, Masking & Output</div>
+        <div class="day-meta">Level 2 · Videos 2 & 3 · Transitions · Keyframes · Masking</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📺 Watch First</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">🎥</div>
+          <div class="task-text">
+            <strong>Level 2 — Videos 2 & 3</strong>: Advanced animations, keyframes & masking.
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/playlist?list=PLD37IbP1Gl1P8fRow4538DBeCRTnmoJBt" target="_blank">▶ Level 2 Playlist</a>
+              <a class="link-btn asset" href="https://drive.google.com/drive/folders/1VFX1J-5RPsRjyDcadqm5lHXTE616kXdD" target="_blank">📁 Assets Folder</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-group-label">🎯 Output Required</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🔁</div><div class="task-text"><strong>Replicate the exact edits from the tutorials</strong> — animations, transitions, keyframes and masking as shown.</div></div>
+      </div>
+
+      <div class="review-box"><div style="font-size:16px; flex-shrink:0;">🔎</div><div>Every 5 seconds you produce will be reviewed. Low-opacity overlay test applied.</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ LEVEL 2 DETAILED DAYS ══════════ -->
+  <div class="phase" style="margin-top:64px;">
+    <div class="phase-pill" style="background:rgba(255,214,10,0.1); border:1px solid rgba(255,214,10,0.25); color:var(--accent2);">Level 2</div>
+    <div class="phase-line"></div>
+    <div class="phase-title" style="color:var(--accent2);">Detailed Daily Breakdown — Talking Head Edits</div>
+  </div>
+
+  <!-- L2 DAY 1 -->
+  <div class="day-card" id="l2d1">
+    <div class="day-header" onclick="toggle('l2d1')">
+      <div class="day-num" style="background:rgba(255,107,53,0.12); color:var(--accent); border:1px solid rgba(255,107,53,0.3);">L2·1</div>
+      <div class="day-info">
+        <div class="day-title">Talking Head Rough Cut</div>
+        <div class="day-meta">A-roll · B-roll · Clipping · Jump cuts · Aspect ratios</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📚 Concepts to Learn</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">📋</div>
+          <div class="task-text">
+            <strong>Assignment of tasks</strong> — Instructions, project management, Trello use, submission & workflow standards
+            <div class="links-row">
+              <a class="link-btn asset" href="https://docs.google.com/document/d/1adOHCF6HmHmITLCba1gjR0RtH6ZYWmLB/edit?usp=sharing" target="_blank">📄 Link to Assets</a>
+            </div>
+          </div>
+        </div>
+        <div class="task">
+          <div class="task-icon">🔍</div>
+          <div class="task-text">
+            <strong>How to analyse and break down a video for editing</strong> — step by step
+            <div class="links-row">
+              <a class="link-btn resource" href="https://drive.google.com/file/d/1jd-o-s27O-nzhUklT5WP0lKENWrPZSM9/view?usp=drive_link" target="_blank">▶ Breakdown Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="task"><div class="task-icon">🎬</div><div class="task-text">Concept of <strong>A-Roll & B-Roll</strong> videos</div></div>
+        <div class="task">
+          <div class="task-icon">✂️</div>
+          <div class="task-text">
+            <strong>Clipping raw A-rolls / AB Camera switch</strong>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://youtu.be/1mBPWtozuaQ" target="_blank">▶ Watch Tutorial</a>
+            </div>
+          </div>
+        </div>
+        <div class="task">
+          <div class="task-icon">⌨️</div>
+          <div class="task-text">
+            <strong>Keyboard shortcuts for clipping</strong>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://youtu.be/eYM2KPJS5iU" target="_blank">▶ Watch Tutorial</a>
+            </div>
+          </div>
+        </div>
+        <div class="task"><div class="task-icon">🗑</div><div class="task-text">Removal of fillers, repetitions, jump cuts etc.</div></div>
+        <div class="task"><div class="task-icon">🎞</div><div class="task-text">Types of clipping: standard, UGC style, etc.</div></div>
+        <div class="task"><div class="task-icon">📐</div><div class="task-text">Framing and alignment of A-roll edits</div></div>
+        <div class="task"><div class="task-icon">🎯</div><div class="task-text">Camera Tracking</div></div>
+        <div class="task">
+          <div class="task-icon">📏</div>
+          <div class="task-text">
+            <strong>Concept of Aspect Ratios</strong>
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/watch?v=QTAB8PTIJj8&t=24s" target="_blank">▶ Watch Tutorial</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🏆 Assessments</div>
+          <div class="assessment-title">Clipping Practice</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #1:</strong> Clip 3 raw videos following the instructions → share Frame links</div>
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #2:</strong> Repetition drill to get familiar with work and improve speed</div>
+        </div>
+        <div style="margin-top:14px;">
+          <a class="link-btn submit" href="https://drive.google.com/drive/folders/1pBFsupm4fJhvTjYJLcI0OzYIugdcHxCs?usp=sharing" target="_blank">📤 Link to Assessments</a>
+        </div>
+      </div>
+
+      <div class="note-box"><div class="ni">📝</div><div>EOD: QA & discussion of edited versions and improvements with trainer.</div></div>
+    </div>
+  </div>
+
+  <!-- L2 DAY 2 -->
+  <div class="day-card" id="l2d2">
+    <div class="day-header" onclick="toggle('l2d2')">
+      <div class="day-num" style="background:rgba(255,214,10,0.1); color:var(--accent2); border:1px solid rgba(255,214,10,0.25);">L2·2</div>
+      <div class="day-info">
+        <div class="day-title">Zooms, Keyframes & Fonts</div>
+        <div class="day-meta">Zoom in/out · FPS concept · Keyframes · Font identification</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📚 Topics</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🔍</div><div class="task-text">Zooms in & out in CapCut</div></div>
+        <div class="task"><div class="task-icon">🎞</div><div class="task-text">Concept of frames per second (FPS)</div></div>
+        <div class="task"><div class="task-icon">🔑</div><div class="task-text">Use of keyframes — purpose and application</div></div>
+        <div class="task"><div class="task-icon">🎯</div><div class="task-text">Purpose of zooms in video editing</div></div>
+        <div class="task">
+          <div class="task-icon">🅰</div>
+          <div class="task-text">
+            <strong>Types of fonts / identification / AI use / popular fonts in edits</strong>
+            <div class="links-row">
+              <a class="link-btn resource" href="https://www.myfonts.com/pages/whatthefont" target="_blank">🔎 WhatTheFont Identifier</a>
+              <a class="link-btn watch" href="https://www.youtube.com/watch?v=WVfRxFwVHQc&t=1209s" target="_blank">▶ Font History Video</a>
+              <a class="link-btn asset" href="https://docs.google.com/document/d/1Zt2hYPmVeCJu6fOZ2dJenmTO8DyzE-iXnqxLif2XFjQ/edit?usp=sharing" target="_blank">📄 Font Reference Doc</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🏆 Assessments</div>
+          <div class="assessment-title">Add Zooms to Your 3 Clipped Videos</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #1:</strong> Add zooms to the 3 previously clipped videos</div>
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #2:</strong> Repetition drill to improve speed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- L2 DAY 3 -->
+  <div class="day-card" id="l2d3">
+    <div class="day-header" onclick="toggle('l2d3')">
+      <div class="day-num" style="background:rgba(6,255,165,0.08); color:var(--accent3); border:1px solid rgba(6,255,165,0.25);">L2·3</div>
+      <div class="day-info">
+        <div class="day-title">Captions</div>
+        <div class="day-meta">Auto captions · Styling · Safezone · Positioning</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📚 Topics</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">📝</div><div class="task-text">Auto captions in CapCut</div></div>
+        <div class="task"><div class="task-icon">↵</div><div class="task-text">Line breaks in captions</div></div>
+        <div class="task"><div class="task-icon">，</div><div class="task-text">Punctuation rules in captions</div></div>
+        <div class="task"><div class="task-icon">🤖</div><div class="task-text">Use of ChatGPT for punctuation and fixing typos</div></div>
+        <div class="task"><div class="task-icon">🎨</div><div class="task-text">Caption styling and positioning</div></div>
+        <div class="task"><div class="task-icon">📱</div><div class="task-text"><strong>Concept of Safezone</strong> for Instagram / TikTok / YouTube Shorts</div></div>
+        <div class="task"><div class="task-icon">📏</div><div class="task-text">Basic rules: positioning & alignment</div></div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🏆 Assessments</div>
+          <div class="assessment-title">Add Captions to All 3 Videos</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #1:</strong> Add captions to those 3 videos</div>
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #2:</strong> Repetition drill to improve speed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- L2 DAY 4 -->
+  <div class="day-card" id="l2d4">
+    <div class="day-header" onclick="toggle('l2d4')">
+      <div class="day-num" style="background:rgba(129,140,248,0.1); color:var(--accent4); border:1px solid rgba(129,140,248,0.3);">L2·4</div>
+      <div class="day-info">
+        <div class="day-title">Animations, Audio & Sound Design</div>
+        <div class="day-meta">PNGs · Brand guide · Audio levels · SFX · Music</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="task-group-label">📚 Topics</div>
+      <div class="tasks">
+        <div class="task"><div class="task-icon">🖼</div><div class="task-text">PNGs and icons: identification, research & animation according to brand guide</div></div>
+        <div class="task"><div class="task-icon">🔊</div><div class="task-text">Audio level adjustments and standards</div></div>
+        <div class="task"><div class="task-icon">🎙</div><div class="task-text">How to use <strong>Adobe Podcast</strong> to clean/enhance audio</div></div>
+        <div class="task">
+          <div class="task-icon">🎵</div>
+          <div class="task-text">
+            <strong>Music: songs and copyright-free sources</strong>
+            <div class="links-row">
+              <a class="link-btn resource" href="https://docs.google.com/document/d/1-YVwb2N_CwEXNgB74D0x82Xhas9iEuPz9WNj7VvF5mk/edit?usp=sharing" target="_blank">🎵 Music Resources List</a>
+            </div>
+          </div>
+        </div>
+        <div class="task">
+          <div class="task-icon">💥</div>
+          <div class="task-text">
+            <strong>Sound design basics</strong> — 10 essential SFX: ting, whoosh, shutter, caching, etc.
+            <div class="links-row">
+              <a class="link-btn resource" href="https://docs.google.com/document/d/1D6hNiXQqY8yGQoeQ73TxrbcOapCXbZJI/edit?usp=sharing" target="_blank">📄 SFX Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="task"><div class="task-icon">🎼</div><div class="task-text">Types of music genres + using AI to find suitable music</div></div>
+      </div>
+
+      <div class="task-group-label">🎬 Must-Watch Videos</div>
+      <div class="tasks">
+        <div class="task">
+          <div class="task-icon">▶️</div>
+          <div class="task-text">
+            Sound design fundamentals (3 videos + 3 SFX breakdown examples)
+            <div class="links-row">
+              <a class="link-btn watch" href="https://www.youtube.com/watch?v=8LV1bqf8ZVo" target="_blank">▶ Video 1</a>
+              <a class="link-btn watch" href="https://www.youtube.com/watch?v=I66_LmOTlSk&t=10s" target="_blank">▶ Video 2</a>
+              <a class="link-btn watch" href="https://www.youtube.com/watch?v=BF1uU06uFwg" target="_blank">▶ Video 3</a>
+              <a class="link-btn resource" href="https://www.instagram.com/sammy.meteor/reel/DIbkoWIPkUu/" target="_blank">🎯 Example 1</a>
+              <a class="link-btn resource" href="https://www.instagram.com/sammy.meteor/reel/DHr0XwlPkiq/" target="_blank">🎯 Example 2</a>
+              <a class="link-btn resource" href="https://www.instagram.com/sammy.meteor/reel/DHmceMEvM38/" target="_blank">🎯 Example 3</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="assessment">
+        <div class="assessment-header">
+          <div class="assessment-badge">🏆 Assessments</div>
+          <div class="assessment-title">Add Music, SFX & PNGs to All 3 Videos</div>
+        </div>
+        <div class="checklist">
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #1:</strong> Add music, SFX & PNGs to those 3 videos</div>
+          <div class="checklist-item"><span class="check-icon">✅</span><strong>Assessment #2:</strong> Repetition drill to improve speed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div style="margin-top:48px; text-align:center; color:var(--muted); font-size:13px;">
+    <div style="display:inline-block; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 32px;">
+      🎬 <strong style="color:var(--text);">Tip:</strong> Open this page on your phone or laptop while editing. Every link is one tap away.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
